@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="PLAYZONE — pick a game, jump in, and play.">
+  <title>PLAYZONE — Play something awesome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <button class="brand" id="brandHome" aria-label="PLAYZONE home"><span class="brand-mark">P</span><span>PLAY<span class="brand-accent">ZONE</span></span></button>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+    <nav class="top-links"><a href="#home" data-view="home" class="active">Discover</a><a href="#all" data-view="all">Games</a><a href="#favorites" data-view="favorites">Favorites</a></nav>
+    <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search 10 games..." autocomplete="off"><kbd>/</kbd></label>
+    <div class="profile-chip"><span class="online-dot"></span><span>Guest player</span><span class="avatar">G</span></div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-label">MENU</div>
+      <button class="side-link selected" data-view="home"><span>⌂</span>Home</button>
+      <button class="side-link" data-view="all"><span>▦</span>All games</button>
+      <div class="side-label side-gap">CATEGORIES</div>
+      <button class="side-link" data-category="Racing"><span class="cat-dot racing"></span>Racing</button>
+      <button class="side-link" data-category="Action"><span class="cat-dot action"></span>Action</button>
+      <button class="side-link" data-category="Sports"><span class="cat-dot sports"></span>Sports</button>
+      <button class="side-link" data-category="Puzzle"><span class="cat-dot puzzle"></span>Puzzle</button>
+      <button class="side-link" data-category="Adventure"><span class="cat-dot adventure"></span>Adventure</button>
+      <div class="side-label side-gap">YOUR SPACE</div>
+      <button class="side-link" data-view="favorites"><span>♡</span>Favorites <span class="side-count" id="favCount">0</span></button>
+      <div class="sidebar-bottom"><div class="mini-promo"><div class="promo-orb">✦</div><b>Find your next<br>favorite game.</b><small>Fresh fun, zero downloads.</small><button id="surpriseBtn">Surprise me ↗</button></div><small class="muted">PLAYZONE © 2026</small></div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <section id="homeView">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE ARCADE IS OPEN</div><h1>Play beyond<br>the <span class="gradient-text">ordinary.</span></h1><p>Quick thrills, big challenges, and your next obsession — all in one place.</p><div class="hero-actions"><button class="primary-btn" id="exploreBtn">Explore games <span>↗</span></button><div class="hero-proof"><div class="proof-avatars"><i>⚡</i><i>🎮</i><i>🏆</i></div><span><b>10 games</b><small>ready to play</small></span></div></div></div>
+          <div class="hero-art" aria-hidden="true"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div><div class="hero-controller"><div class="controller-body"><div class="dpad"><i></i><b></b></div><div class="stick"></div><div class="controller-buttons"><i></i><i></i><i></i><i></i></div><div class="controller-center">PZ</div></div></div><div class="floating-tag tag-top">LEVEL UP <b>↗</b></div><div class="floating-tag tag-bottom"><span class="live-dot"></span> YOUR NEXT GAME</div></div>
+          <div class="hero-index"><b>01</b><span></span> 10 PLAYABLE WORLDS</div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">HAND-PICKED FOR YOU</div><h2>Featured <span class="muted-heading">games</span></h2></div><button class="text-btn" data-view="all">View all games ↗</button></div>
+        <div class="featured-grid" id="featuredGrid"></div>
+        <div class="section-heading compact-heading"><div><div class="eyebrow">THE COMMUNITY FAVES</div><h2>Popular right now</h2></div></div>
+        <div class="game-grid" id="popularGrid"></div>
+        <div class="section-heading compact-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recently played</h2></div></div>
+        <div class="game-grid" id="recentGrid"><div class="empty-state">Your recent games will show up here. Go play something!</div></div>
+        <div class="section-heading compact-heading"><div><div class="eyebrow">THE FULL ARCADE</div><h2>All games</h2></div><button class="text-btn" data-view="all">Browse library ↗</button></div>
+        <div class="game-grid" id="allHomeGrid"></div>
+      </section>
+      <section id="listingView" class="hidden">
+        <div class="listing-head"><div class="eyebrow">PLAY YOUR WAY</div><h1 id="listingTitle">All games</h1><p id="listingSubtitle">Every world is one click away.</p></div>
+        <div class="filter-row"><div class="filter-pills" id="filterPills"></div><span id="resultCount" class="muted"></span></div>
+        <div class="game-grid listing-grid" id="listingGrid"></div>
+      </section>
+      <section id="gameView" class="hidden">
+        <div class="game-topline"><button class="back-btn" id="backBtn">← Back to arcade</button><div class="game-breadcrumb">PLAYZONE <span>/</span> <b id="gameCrumb">GAME</b></div></div>
+        <div class="game-layout">
+          <div class="game-main">
+            <div class="game-title-row"><div><div class="eyebrow" id="gameCategory">ARCADE GAME</div><h1 id="gameTitle">Game title</h1></div><button class="favorite-large" id="gameFavorite" aria-label="Add to favorites">♡</button></div>
+            <div class="game-frame" id="gameFrame">
+              <canvas id="gameCanvas" width="960" height="600" aria-label="Game canvas"></canvas>
+              <div class="game-overlay" id="gameOverlay"><div class="overlay-panel"><div class="overlay-icon" id="overlayIcon">▶</div><div class="eyebrow" id="overlayEyebrow">READY PLAYER ONE</div><h2 id="overlayTitle">Ready to play?</h2><p id="overlayText">Jump into the action.</p><button class="primary-btn" id="overlayStart">Start game <span>→</span></button><small id="overlayHint">Press Enter or click to start</small></div></div>
+            </div>
+            <div class="game-toolbar"><div class="toolbar-left"><button class="tool-btn" id="pauseBtn" disabled>Ⅱ <span>Pause</span></button><button class="tool-btn" id="restartBtn">↻ <span>Restart</span></button><button class="tool-btn" id="soundBtn">♫ <span>Sound on</span></button></div><button class="tool-btn fullscreen-btn" id="fullscreenBtn">⛶ <span>Fullscreen</span></button></div>
+            <div class="game-stats"><div><small>BEST SCORE</small><b id="bestScore">0</b></div><div><small>THIS SESSION</small><b id="currentScore">0</b></div><div><small>PLAYED</small><b id="playedCount">0 times</b></div></div>
+            <div class="info-panel"><h3>How to play</h3><p id="gameInstructions"></p><div class="control-tags" id="controlTags"></div></div>
+          </div>
+          <aside class="game-aside"><div class="aside-card"><div class="eyebrow">KEEP THE FUN GOING</div><h3>More to explore</h3><div id="relatedGames" class="related-list"></div></div><div class="aside-tip"><span>✦</span><div><b>Pro tip</b><p>Your best scores are saved on this device. Come back and beat them.</p></div></div></aside>
+        </div>
+      </section>
+      <footer class="site-footer"><span class="brand-mini">P<span>Z</span></span><span>Made for the love of play.</span><span>PLAYZONE <b>●</b> ARCADE</span></footer>
+    </main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
